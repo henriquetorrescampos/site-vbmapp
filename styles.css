@@ -549,6 +549,7 @@ a {
 .quem-grade {
   display: grid;
   gap: 1.25rem;
+  max-width: 44rem;
   margin-top: 2rem;
 }
 .quem {
@@ -580,11 +581,6 @@ a {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A44' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
     center/62% no-repeat;
 }
-.lista-nao li::before {
-  background-color: var(--vermelho);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
-}
-
 /* ---------- A clínica ---------- */
 .clinica-grade {
   display: grid;
@@ -944,9 +940,6 @@ a {
   }
 }
 @media (min-width: 44em) {
-  .quem-grade {
-    grid-template-columns: 1fr 1fr;
-  }
   .quem {
     padding: 2rem;
   }
