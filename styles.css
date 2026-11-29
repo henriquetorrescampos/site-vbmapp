@@ -454,6 +454,13 @@ a {
 .ph-video {
   aspect-ratio: 16/9;
 }
+.video-aula {
+  display: block;
+  height: auto;
+  aspect-ratio: 16/9;
+  background: #000;
+  object-fit: contain;
+}
 .oque {
   margin-top: 1.25rem;
   padding: 1.4rem;
