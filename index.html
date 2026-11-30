@@ -157,7 +157,7 @@
     />
     <!-- O "?v=5" força o navegador a baixar a versão nova. Sempre que alterar
      o styles.css ou o script.js, aumente o número (?v=4, ?v=5...). -->
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
     <script src="script.js?v=5" defer></script>
 
     <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
@@ -317,19 +317,17 @@
 
           <div class="solucao-lado">
             <!-- VÍDEO 1: aula de boas-vindas ao curso VB-MAPP -->
-            <video
+            <iframe
               class="foto video-aula"
-              src="img/Aula%200%20-%20Aula%20de%20Boas%20Vindas.mp4#t=0.1"
+              src="https://www.youtube-nocookie.com/embed/pEIPLCZW5cE?rel=0"
               width="1280"
               height="720"
-              controls
-              playsinline
-              preload="metadata"
-              aria-label="Aula de boas-vindas ao curso VB-MAPP na prática, com a Camila"
-            >
-              Seu navegador não reproduz vídeos. Atualize-o para assistir à aula
-              de boas-vindas.
-            </video>
+              title="Curso VB-MAPP na prática: aula de boas-vindas com a Camila"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
 
             <aside class="oque" aria-labelledby="titulo-oque">
               <h3 id="titulo-oque">
