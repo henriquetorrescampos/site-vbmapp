@@ -629,6 +629,36 @@ a {
   color: var(--suave);
   line-height: 1.6;
 }
+/* Computador: os 5 cartões numa linha só, mais compactos */
+@media (min-width: 70em) {
+  .quem-cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+  .quem-card {
+    max-width: none;
+    padding: 1.5rem 1.2rem 1.7rem;
+  }
+  .quem-icone {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1.2rem;
+    border-radius: 10px;
+  }
+  .quem-icone svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .quem-card h3 {
+    font-size: 1.1rem;
+  }
+  .quem-card p {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .quem-card,
   .quem-card:hover {
