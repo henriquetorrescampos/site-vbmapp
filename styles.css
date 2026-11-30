@@ -285,79 +285,6 @@ a {
   background: var(--azul);
 }
 
-/* Grade de marcos: os quadrados se preenchem uma vez, ao abrir a página */
-.grade-marcos {
-  margin: 0;
-  padding: 1.25rem 1.25rem 1.4rem;
-  background: var(--marinho-claro);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-}
-.nivel {
-  display: grid;
-  gap: 0.5rem;
-  padding-block: 0.8rem;
-}
-.nivel + .nivel {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-.nivel-rotulo {
-  line-height: 1.25;
-}
-.nivel-rotulo strong {
-  font-family: var(--f-titulo);
-  font-size: 1.05rem;
-}
-.nivel-rotulo span {
-  margin-left: 0.35rem;
-  font-size: 0.85rem;
-  color: var(--texto-escuro);
-  white-space: nowrap;
-}
-.quadros {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 4px;
-}
-.q {
-  aspect-ratio: 1;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
-}
-.q.v {
-  --cor: var(--verde);
-}
-.q.a {
-  --cor: var(--amarelo);
-}
-.q.b {
-  --cor: var(--azul);
-}
-.q.ok {
-  background: var(--cor);
-  border-color: var(--cor);
-  animation: marcar 0.35s ease-out both;
-  animation-delay: calc(var(--i) * 55ms + 0.3s);
-}
-@keyframes marcar {
-  from {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(0.6);
-  }
-  to {
-    background: var(--cor);
-    border-color: var(--cor);
-    transform: scale(1);
-  }
-}
-.grade-marcos figcaption {
-  margin-top: 0.9rem;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--texto-escuro);
-}
-
 /* ---------- Seções ---------- */
 .secao {
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
@@ -474,8 +401,12 @@ a {
   border: 0;
   background: #000;
 }
+.video-hero {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55);
+}
 .oque {
-  margin-top: 1.25rem;
+  margin-top: 0;
   padding: 1.4rem;
   background: var(--branco);
   border: 1px solid var(--linha);
@@ -1050,20 +981,6 @@ a {
 }
 
 /* ---------- Telas maiores ---------- */
-@media (min-width: 24em) {
-  /* rótulo do nível ao lado dos quadrados */
-  .nivel {
-    grid-template-columns: 6.4rem 1fr;
-    align-items: center;
-    gap: 1rem;
-  }
-  .nivel-rotulo strong {
-    display: block;
-  }
-  .nivel-rotulo span {
-    margin-left: 0;
-  }
-}
 @media (min-width: 40em) {
   .formato {
     grid-template-columns: repeat(3, 1fr);
