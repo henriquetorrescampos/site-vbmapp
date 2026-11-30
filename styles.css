@@ -546,19 +546,93 @@ a {
 }
 
 /* ---------- Para quem é ---------- */
-.quem-grade {
-  display: grid;
+/* Cartões "Para quem é" */
+#para-quem .wrap {
+  text-align: center;
+}
+#para-quem h2 {
+  max-width: 24ch;
+  margin-inline: auto;
+}
+.quem-chapeu {
+  margin: 0 0 0.75rem;
+  font-family: var(--f-titulo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azul-texto);
+}
+.quem-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.25rem;
-  max-width: 44rem;
-  margin-top: 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
 }
-.quem {
-  padding: 1.6rem 1.5rem;
+.quem-card {
+  position: relative;
+  flex: 1 1 17rem;
+  max-width: 22rem;
+  padding: 2rem 1.6rem 2.2rem;
   background: var(--branco);
-  border-radius: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -18px rgba(14, 42, 68, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-.quem h3 {
-  font-size: 1.4rem;
+.quem-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--marinho), var(--azul));
+}
+.quem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -18px rgba(14, 42, 68, 0.45);
+}
+.quem-icone {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-bottom: 1.4rem;
+  background: var(--nevoa);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  color: var(--marinho);
+}
+.quem-icone svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.quem-card h3 {
+  font-size: 1.3rem;
+  color: var(--marinho);
+}
+.quem-card p {
+  margin: 0.75rem 0 0;
+  color: var(--suave);
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quem-card,
+  .quem-card:hover {
+    transition: none;
+    transform: none;
+  }
 }
 .lista {
   display: grid;
@@ -940,9 +1014,6 @@ a {
   }
 }
 @media (min-width: 44em) {
-  .quem {
-    padding: 2rem;
-  }
   .etapas {
     grid-template-columns: 1fr 1fr;
   }
