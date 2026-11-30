@@ -153,6 +153,10 @@ a {
 }
 .btn:hover {
   background: var(--amarelo-claro);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 7px 0 var(--amarelo-sombra),
+    0 14px 28px -6px rgba(254, 202, 64, 0.65);
 }
 .btn:active {
   transform: translateY(4px);
@@ -164,6 +168,12 @@ a {
   font-size: 1rem;
   box-shadow: 0 3px 0 var(--amarelo-sombra);
 }
+.btn-p:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 5px 0 var(--amarelo-sombra),
+    0 10px 20px -6px rgba(254, 202, 64, 0.65);
+}
 .btn-p:active {
   transform: translateY(3px);
 }
@@ -174,6 +184,9 @@ a {
 }
 .btn-escuro:hover {
   background: var(--marinho-claro);
+  box-shadow:
+    0 7px 0 #061524,
+    0 14px 28px -6px rgba(14, 42, 68, 0.6);
 }
 
 /* ---------- Topo ---------- */
