@@ -154,10 +154,10 @@
     <!-- Fontes hospedadas no próprio site (pasta fonts/), sem depender do Google Fonts -->
     <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="img/capa-video.webp" as="image" type="image/webp" />
+    <link rel="preload" as="image" type="image/webp" href="img/capa-video.webp" imagesrcset="img/capa-video-480.webp 480w, img/capa-video-720.webp 720w, img/capa-video.webp 960w" imagesizes="(min-width: 60em) 580px, calc(100vw - 2.5rem)" />
     <!-- O "?v=5" força o navegador a baixar a versão nova. Sempre que alterar
      o styles.css ou o script.js, aumente o número (?v=4, ?v=5...). -->
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <script src="script.js?v=6" defer></script>
 
     <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
@@ -230,6 +230,8 @@
           >
             <img
               src="img/capa-video.webp"
+              srcset="img/capa-video-480.webp 480w, img/capa-video-720.webp 720w, img/capa-video.webp 960w"
+              sizes="(min-width: 60em) 580px, calc(100vw - 2.5rem)"
               width="960"
               height="540"
               alt=""

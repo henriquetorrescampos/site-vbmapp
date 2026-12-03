@@ -769,7 +769,7 @@ a {
   display: inline-block;
   margin-bottom: 1rem;
   padding: 0.35rem 0.8rem;
-  background: var(--vermelho);
+  background: #c8261f; /* vermelho um pouco mais escuro para o texto branco ter contraste suficiente */
   color: var(--branco);
   font-size: 0.85rem;
   font-weight: 700;
