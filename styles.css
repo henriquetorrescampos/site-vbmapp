@@ -26,6 +26,22 @@
   --largura: 1120px;
 }
 
+/* ---------- Fontes (arquivos em fonts/, uma fonte variável por família) ---------- */
+@font-face {
+  font-family: "Red Hat Display";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/red-hat-display.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Red Hat Text";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/red-hat-text.woff2") format("woff2");
+}
+
 /* ---------- Base ---------- */
 *,
 *::before,
@@ -83,9 +99,6 @@ a {
 }
 .escuro :focus-visible {
   outline-color: var(--amarelo);
-}
-.final :focus-visible {
-  outline-color: var(--marinho);
 }
 
 .wrap {
@@ -176,17 +189,6 @@ a {
 }
 .btn-p:active {
   transform: translateY(3px);
-}
-.btn-escuro {
-  background: var(--marinho);
-  color: var(--amarelo);
-  box-shadow: 0 4px 0 #061524;
-}
-.btn-escuro:hover {
-  background: var(--marinho-claro);
-  box-shadow:
-    0 7px 0 #061524,
-    0 14px 28px -6px rgba(14, 42, 68, 0.6);
 }
 
 /* ---------- Topo ---------- */
@@ -377,6 +379,40 @@ a {
   aspect-ratio: 16/9;
   border: 0;
   background: #000;
+}
+.video-capa {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.video-capa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease;
+}
+.video-play svg {
+  width: 68px;
+  height: 48px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  transition: transform 0.2s ease;
+}
+.video-capa:hover .video-play,
+.video-capa:focus-visible .video-play {
+  background: rgba(0, 0, 0, 0);
+}
+.video-capa:hover .video-play svg,
+.video-capa:focus-visible .video-play svg {
+  transform: scale(1.1);
 }
 .video-hero {
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -860,29 +896,6 @@ a {
   color: var(--suave);
 }
 
-/* ---------- CTA final ---------- */
-.final {
-  background: var(--amarelo);
-  color: var(--marinho);
-}
-.final h2 {
-  max-width: 20ch;
-  font-size: clamp(2rem, 6vw, 3.3rem);
-}
-.final-texto {
-  max-width: 44ch;
-  margin-top: 1.1rem;
-}
-.final-texto s {
-  font-weight: 700;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--vermelho);
-}
-.final .btn {
-  width: 100%;
-  margin-top: 1.9rem;
-}
-
 /* ---------- Rodapé ---------- */
 .rodape {
   padding-block: 2.25rem 2.5rem;
@@ -961,9 +974,6 @@ a {
     scroll-margin-top: 4.6rem;
   }
   .hero .btn,
-  .final .btn {
-    width: auto;
-  }
   .barra {
     display: none;
   }

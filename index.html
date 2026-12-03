@@ -75,7 +75,11 @@
             "@type": ["Product", "Course"],
             "@id": "https://descomplicanvbmapp.com.br/#curso",
             "name": "Curso VB-MAPP na prática",
-            "alternateName": ["Curso VB-MAPP", "Curso VBMAPP", "Curso VB MAPP online"],
+            "alternateName": [
+              "Curso VB-MAPP",
+              "Curso VBMAPP",
+              "Curso VB MAPP online"
+            ],
             "inLanguage": "pt-BR",
             "provider": { "@id": "https://descomplicanvbmapp.com.br/#org" },
             "description": "Curso VB-MAPP online em videoaulas: o que é o protocolo, como funciona e como aplicar, com exemplos reais. Para psicólogos, fonoaudiólogos, terapeutas ocupacionais, fisioterapeutas e assistentes terapêuticos.",
@@ -84,7 +88,7 @@
             "offers": {
               "@type": "Offer",
               "url": "https://descomplicanvbmapp.com.br/",
-              "price": 49.90,
+              "price": 49.9,
               "priceCurrency": "BRL",
               "availability": "https://schema.org/InStock",
               "shippingDetails": {
@@ -129,8 +133,6 @@
       }
     </script>
 
-    <!-- Open Graph (prévia do link no WhatsApp, Instagram e Facebook).
-     A imagem de compartilhamento está no bloco do domínio, acima. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Lapidar Educação" />
@@ -149,16 +151,14 @@
       content="Curso VB-MAPP em videoaulas: o que é o protocolo, como funciona e como aplicar, com exemplos reais."
     />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fontes hospedadas no próprio site (pasta fonts/), sem depender do Google Fonts -->
+    <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/capa-video.webp" as="image" type="image/webp" />
     <!-- O "?v=5" força o navegador a baixar a versão nova. Sempre que alterar
      o styles.css ou o script.js, aumente o número (?v=4, ?v=5...). -->
-    <link rel="stylesheet" href="styles.css?v=13" />
-    <script src="script.js?v=5" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15" />
+    <script src="script.js?v=6" defer></script>
 
     <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
   Cole aqui os códigos que vão no <head>:
@@ -178,7 +178,7 @@
         <a class="marca" href="#inicio"
           ><img
             class="marca-logo"
-            src="img/logo-lapidar.png"
+            src="img/logo-lapidar-64.webp"
             width="32"
             height="32"
             alt=""
@@ -198,17 +198,16 @@
       <section class="hero escuro" id="inicio" aria-labelledby="titulo-hero">
         <div class="wrap hero-grade">
           <div>
-            <p class="hero-selo">
-              Lapidar Educação · Senador Canedo, GO
-            </p>
+            <p class="hero-selo">Lapidar Educação · Senador Canedo, GO</p>
             <h1 id="titulo-hero">
-              Curso <span class="nq">VB-MAPP</span>: aprenda a aplicar na prática
+              Curso <span class="nq">VB-MAPP</span>: aprenda a aplicar na
+              prática
             </h1>
             <p class="hero-sub">
               Curso em videoaulas para psicólogos, fonoaudiólogos,
-              fisioterapeutas, terapeutas ocupacionais e assistentes terapêuticos que atendem crianças
-              autistas. Entenda o que é o protocolo, como ele funciona e como
-              aplicar, com exemplos reais.
+              fisioterapeutas, terapeutas ocupacionais e assistentes
+              terapêuticos que atendem crianças autistas. Entenda o que é o
+              protocolo, como ele funciona e como aplicar, com exemplos reais.
             </p>
             <p class="hero-cta" data-esconde-barra>
               <a class="btn" href="https://pay.kiwify.com.br/oub3qMp" data-cta
@@ -222,16 +221,27 @@
           </div>
 
           <!-- VÍDEO 1: aula de boas-vindas ao curso VB-MAPP -->
-          <iframe
-            class="foto video-aula video-hero"
-            src="https://www.youtube-nocookie.com/embed/pEIPLCZW5cE?rel=0"
-            width="1280"
-            height="720"
-            title="Curso VB-MAPP na prática: aula de boas-vindas com a Camila"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <!-- Mostra só a capa; o player do YouTube carrega ao clicar (deixa a página mais rápida) -->
+          <button
+            class="foto video-aula video-hero video-capa"
+            type="button"
+            data-video="pEIPLCZW5cE"
+            aria-label="Assistir à aula de boas-vindas do curso VB-MAPP"
+          >
+            <img
+              src="img/capa-video.webp"
+              width="960"
+              height="540"
+              alt=""
+              fetchpriority="high"
+            />
+            <span class="video-play" aria-hidden="true">
+              <svg viewBox="0 0 68 48" width="68" height="48">
+                <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#E2312C" />
+                <path d="M45 24 27 14v20z" fill="#fff" />
+              </svg>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -248,8 +258,8 @@
               curso
             </h2>
             <p class="intro">
-             A psicóloga Camila Olegario explica o
-              protocolo e mostra como aplicá-lo, com exemplos reais.
+              A psicóloga Camila Olegario explica o protocolo e mostra como
+              aplicá-lo, com exemplos reais.
             </p>
 
             <div class="pontos">
@@ -284,10 +294,11 @@
               </h3>
               <p>
                 Criado por Mark L. Sundberg, o <span class="nq">VB-MAPP</span> é
-                um protocolo de avaliação (também escrito VBMAPP ou VB MAPP) baseado na análise do comportamento
-                verbal de B. F. Skinner. Ele reúne 170 marcos do desenvolvimento
-                em 3 níveis, uma avaliação de 24 barreiras de aprendizagem e uma
-                avaliação de transição com 18 áreas.
+                um protocolo de avaliação (também escrito VBMAPP ou VB MAPP)
+                baseado na análise do comportamento verbal de B. F. Skinner. Ele
+                reúne 170 marcos do desenvolvimento em 3 níveis, uma avaliação
+                de 24 barreiras de aprendizagem e uma avaliação de transição com
+                18 áreas.
               </p>
             </aside>
           </div>
@@ -356,29 +367,135 @@
 
           <ul class="quem-cards">
             <li class="quem-card">
-              <span class="quem-icone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 18V5"/></svg></span>
+              <span class="quem-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"
+                  />
+                  <path
+                    d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"
+                  />
+                  <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+                  <path d="M12 18V5" /></svg
+              ></span>
               <h3>Psicólogos</h3>
-              <p>Quem atende crianças autistas e quer entender o <span class="nq">VB-MAPP</span> para avaliar com mais segurança e critério clínico.</p>
+              <p>
+                Quem atende crianças autistas e quer entender o
+                <span class="nq">VB-MAPP</span> para avaliar com mais segurança
+                e critério clínico.
+              </p>
             </li>
             <li class="quem-card">
-              <span class="quem-icone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span>
+              <span class="quem-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"
+                  />
+                  <path d="M9 10.5h6M9 13.5h4" /></svg
+              ></span>
               <h3>Fonoaudiólogos</h3>
-              <p>Quem trabalha linguagem e comunicação e quer entender o <span class="nq">VB-MAPP</span> para planejar a intervenção a partir do comportamento verbal.</p>
+              <p>
+                Quem trabalha linguagem e comunicação e quer entender o
+                <span class="nq">VB-MAPP</span> para planejar a intervenção a
+                partir do comportamento verbal.
+              </p>
             </li>
             <li class="quem-card">
-              <span class="quem-icone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4"/><path d="M6 12l3-4h5l3 4"/><path d="M11 15l1-7"/></svg></span>
+              <span class="quem-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="13" cy="4.5" r="2" />
+                  <path d="M8 21l3-6 3 2v4" />
+                  <path d="M6 12l3-4h5l3 4" />
+                  <path d="M11 15l1-7" /></svg
+              ></span>
               <h3>Fisioterapeutas</h3>
-              <p>Quem atua com o desenvolvimento motor da criança e quer entender o <span class="nq">VB-MAPP</span> para alinhar metas com a equipe.</p>
+              <p>
+                Quem atua com o desenvolvimento motor da criança e quer entender
+                o <span class="nq">VB-MAPP</span> para alinhar metas com a
+                equipe.
+              </p>
             </li>
             <li class="quem-card">
-              <span class="quem-icone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v1"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></span>
+              <span class="quem-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 11V6a2 2 0 0 0-4 0v1" />
+                  <path d="M14 10V4a2 2 0 0 0-4 0v2" />
+                  <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                  <path
+                    d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"
+                  /></svg
+              ></span>
               <h3>Terapeutas Ocupacionais</h3>
-              <p>Quem promove autonomia nas atividades do dia a dia e quer entender o <span class="nq">VB-MAPP</span> para integrar a avaliação ao seu plano terapêutico.</p>
+              <p>
+                Quem promove autonomia nas atividades do dia a dia e quer
+                entender o <span class="nq">VB-MAPP</span> para integrar a
+                avaliação ao seu plano terapêutico.
+              </p>
             </li>
             <li class="quem-card">
-              <span class="quem-icone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 3.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span>
+              <span class="quem-icone"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="7" r="3.5" />
+                  <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+                  <path d="M16 3.6a3.5 3.5 0 0 1 0 6.8" />
+                  <path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5" /></svg
+              ></span>
               <h3>Assistentes Terapêuticos</h3>
-              <p>Quem acompanha a criança no dia a dia e quer entender o <span class="nq">VB-MAPP</span> para aplicar os programas com mais clareza.</p>
+              <p>
+                Quem acompanha a criança no dia a dia e quer entender o
+                <span class="nq">VB-MAPP</span> para aplicar os programas com
+                mais clareza.
+              </p>
             </li>
           </ul>
         </div>
@@ -407,11 +524,12 @@
             <div class="sobre-bloco">
               <h3>Camila Carvalho Olegario</h3>
               <p class="cargo">
-                Psicóloga e Neuropsicóloga, especialista em Análise Comportamental Aplicada
-                (ABA) CRP 09/19734
+                Psicóloga e Neuropsicóloga, especialista em Análise
+                Comportamental Aplicada (ABA) CRP 09/19734
               </p>
               <p>
-                Tem 5 anos de experiência na aplicação do VB-MAPP em paciente com transtorno do espectro autista (TEA), ela explica o
+                Tem 5 anos de experiência na aplicação do VB-MAPP em paciente
+                com transtorno do espectro autista (TEA), ela explica o
                 <span class="nq">VB-MAPP</span> e mostra como aplicá-lo, com
                 exemplos reais.
               </p>
@@ -479,7 +597,9 @@
                 rel="noopener"
                 ><svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg
+                  <path
+                    d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"
+                  /></svg
                 >Conheça a clínica</a
               >
               <a
@@ -606,10 +726,7 @@
             </details>
             <details>
               <summary><h3>As aulas são ao vivo?</h3></summary>
-              <p>
-                Não. São videoaulas gravadas. Você assiste
-                quando quiser.
-              </p>
+              <p>Não. São videoaulas gravadas. Você assiste quando quiser.</p>
             </details>
             <details>
               <summary><h3>Por quanto tempo tenho acesso?</h3></summary>
@@ -646,31 +763,6 @@
               </p>
             </details>
           </div>
-        </div>
-      </section>
-
-      <!-- 9. CTA FINAL -->
-      <section
-        class="secao final"
-        id="comecar"
-        aria-labelledby="titulo-final"
-        data-esconde-barra
-      >
-        <div class="wrap">
-          <h2 id="titulo-final">
-            O <span class="nq">VB-MAPP</span> fica mais claro quando alguém
-            mostra na prática.
-          </h2>
-          <p class="final-texto">
-            1 ano de acesso e 7 dias de garantia. De
-            <s>R$&nbsp;190,90</s> por apenas R$&nbsp;49,90, por tempo limitado.
-          </p>
-          <a
-            class="btn btn-escuro"
-            href="https://pay.kiwify.com.br/oub3qMp"
-            data-cta
-            >Garantir meu acesso</a
-          >
         </div>
       </section>
     </main>
