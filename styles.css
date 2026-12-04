@@ -175,6 +175,24 @@ a {
   transform: translateY(4px);
   box-shadow: 0 0 0 var(--amarelo-sombra);
 }
+/* Botões de compra flutuando para cima e para baixo */
+.btn--pulse {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.btn--pulse:hover,
+.btn--pulse:active,
+.btn--pulse:focus-visible {
+  animation: none; /* para a animação e deixa o efeito de hover/clique agir */
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
 .btn-p {
   min-height: 46px;
   padding: 0.5rem 1.1rem;
