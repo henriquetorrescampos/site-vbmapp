@@ -181,9 +181,9 @@
         --branco: #ffffff;
         --texto-escuro: #d6e3ee; /* texto secundário em fundo escuro */
         --f-titulo:
-          "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          "Red Hat Display", "Red Hat Display Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         --f-texto:
-          "Red Hat Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          "Red Hat Text", "Red Hat Text Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         --largura: 1120px;
       }
 
@@ -201,6 +201,25 @@
         font-weight: 300 700;
         font-display: swap;
         src: url("fonts/red-hat-text.woff2") format("woff2");
+      }
+
+      /* Fontes de reserva com as mesmas medidas da Red Hat: enquanto a fonte
+         carrega, o texto já ocupa o mesmo espaço e nada "pula" na tela. */
+      @font-face {
+        font-family: "Red Hat Display Fallback";
+        src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+        size-adjust: 97%;
+        ascent-override: 105%;
+        descent-override: 31%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "Red Hat Text Fallback";
+        src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+        size-adjust: 100.5%;
+        ascent-override: 101.5%;
+        descent-override: 30%;
+        line-gap-override: 0%;
       }
 
       /* ---------- Base ---------- */
@@ -1580,10 +1599,11 @@
             class="foto sobre-foto"
             src="img/camila-olegario.webp"
             srcset="
-              img/camila-olegario.webp     800w,
-              img/camila-olegario@2x.webp 1600w
+              img/camila-olegario-400.webp  400w,
+              img/camila-olegario.webp      800w,
+              img/camila-olegario@2x.webp  1600w
             "
-            sizes="(min-width: 900px) 400px, 100vw"
+            sizes="(min-width: 24.5em) 352px, calc(100vw - 2.5rem)"
             width="800"
             height="1000"
             loading="lazy"
@@ -1630,6 +1650,8 @@
           <img
             class="foto clinica-foto"
             src="img/clinica-fachada-725.webp"
+            srcset="img/clinica-fachada-400.webp 400w, img/clinica-fachada-725.webp 725w"
+            sizes="(min-width: 24.5em) 352px, calc(100vw - 2.5rem)"
             width="725"
             height="1088"
             loading="lazy"
