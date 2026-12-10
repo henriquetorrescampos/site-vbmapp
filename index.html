@@ -842,92 +842,128 @@
           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A44' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
           center/62% no-repeat;
       }
-      /* ---------- A clínica ---------- */
-      .clinica-grade {
-        display: grid;
-        gap: 2.5rem;
+      /* ---------- Quem vai te ensinar (Camila + clínica) ---------- */
+      .secao-menta {
+        background: #f1f8e9;
       }
-      .clinica-foto {
-        max-width: 22rem;
+      .autora {
+        display: grid;
+        gap: 2.25rem;
+        align-items: center;
+      }
+      .autora-fotos {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+      .autora-fotos .f1 {
+        width: 78%;
         height: auto;
         aspect-ratio: 4/5;
         object-fit: cover;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px -12px rgba(14, 42, 68, 0.18);
       }
-      .clinica-endereco {
-        margin-top: 1.5rem;
-        font-size: 1rem;
-        color: var(--suave);
+      .autora-fotos .f2 {
+        position: absolute;
+        right: 0;
+        bottom: -1.5rem;
+        width: 46%;
+        height: auto;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        border: 5px solid var(--branco);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px -12px rgba(14, 42, 68, 0.18);
       }
-      .clinica-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 1.25rem;
-      }
-      .btn-contorno {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        min-height: 48px;
-        padding: 0.6rem 1.15rem;
+      .autora-tag {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: 0.35rem 0.8rem;
         background: var(--branco);
-        color: var(--tinta);
-        font-weight: 700;
-        font-size: 1rem;
-        line-height: 1.1;
-        text-decoration: none;
-        border: 1.5px solid var(--linha);
-        border-radius: 12px;
-        transition:
-          border-color 0.12s ease,
-          color 0.12s ease;
-      }
-      .btn-contorno:hover {
-        border-color: var(--azul);
+        border: 1px solid var(--linha);
+        border-radius: 99px;
+        font-family: var(--f-titulo);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         color: var(--azul-texto);
       }
-      .btn-contorno svg {
+      .autora .intro {
+        font-size: clamp(1.08rem, 3.6vw, 1.22rem);
+      }
+      .creds {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1.5rem 0;
+      }
+      .creds li {
+        padding: 0.45rem 0.95rem;
+        background: var(--branco);
+        border: 1px solid var(--linha);
+        border-radius: 99px;
+        font-family: var(--f-titulo);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--marinho);
+      }
+      .autora strong {
+        color: var(--marinho);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 1.8rem;
+      }
+      .link-card {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        min-height: 60px;
+        padding: 0.85rem 1.6rem;
+        background: var(--branco);
+        border: 2px solid var(--linha);
+        border-radius: 16px;
+        color: var(--marinho);
+        font-family: var(--f-titulo);
+        font-size: 1.08rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          border-color 0.15s,
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .link-card:hover {
+        border-color: var(--azul);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -12px rgba(14, 42, 68, 0.18);
+      }
+      .link-card svg {
         flex: none;
-        width: 1.15rem;
-        height: 1.15rem;
+        width: 1.4em;
+        height: 1.4em;
         fill: none;
         stroke: currentColor;
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-
-      /* ---------- Sobre ---------- */
-      .sobre-grade {
-        display: grid;
-        gap: 2.5rem;
+      @media (max-width: 520px) {
+        .link-card {
+          flex: 1 1 100%;
+        }
       }
-      .sobre-foto {
-        width: 100%;
-        max-width: 22rem;
-        height: auto;
-        aspect-ratio: 4/5;
-        object-fit: cover;
-      }
-      .sobre-bloco {
-        margin-top: 1.75rem;
-      }
-      .sobre-bloco + .sobre-bloco {
-        padding-top: 1.75rem;
-        border-top: 1px solid var(--linha);
-      }
-      .sobre-bloco h3 {
-        font-size: 1.45rem;
-      }
-      .cargo {
-        margin-top: 0.35rem;
-        color: var(--suave);
-      }
-      .sobre-bloco h3 + p {
-        margin-top: 0.35rem;
-      }
-      .sobre-bloco p + p {
-        margin-top: 0.75rem;
+      @media (min-width: 900px) {
+        .autora {
+          grid-template-columns: 0.9fr 1.1fr;
+          gap: 4rem;
+        }
       }
 
       /* ---------- Oferta ---------- */
@@ -1330,12 +1366,6 @@
         }
       }
       @media (min-width: 56em) {
-        .sobre-grade,
-        .clinica-grade {
-          grid-template-columns: 0.8fr 1.2fr;
-          align-items: center;
-          gap: 4rem;
-        }
         .oferta-cartao {
           grid-template-columns: 1.1fr 0.9fr;
           align-items: center;
@@ -1741,100 +1771,58 @@
         </div>
       </section>
 
-      <!-- 6. SOBRE -->
-      <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
-        <div class="wrap sobre-grade">
-          <img
-            class="foto sobre-foto"
-            src="img/camila-olegario.webp"
-            srcset="
-              img/camila-olegario-400.webp  400w,
-              img/camila-olegario.webp      800w,
-              img/camila-olegario@2x.webp  1600w
-            "
-            sizes="(min-width: 24.5em) 352px, calc(100vw - 2.5rem)"
-            width="800"
-            height="1000"
-            loading="lazy"
-            alt="Camila Olegario, psicóloga especialista em Análise Comportamental Aplicada, sorrindo em uma sala de atendimento da Lapidar"
-          />
-
-          <div>
-            <h2 id="titulo-sobre">Quem está por trás do curso</h2>
-
-            <div class="sobre-bloco">
-              <h3>Camila Carvalho Olegario</h3>
-              <p class="cargo">
-                Psicóloga e Neuropsicóloga, especialista em Análise
-                Comportamental Aplicada (ABA) CRP 09/19734
-              </p>
-              <p>
-                Tem 5 anos de experiência na aplicação do VB-MAPP em paciente
-                com transtorno do espectro autista (TEA), ela explica o
-                <span class="nq">VB-MAPP</span> e mostra como aplicá-lo, com
-                exemplos reais.
-              </p>
-            </div>
-
-            <div class="sobre-bloco">
-              <h3>Lapidar Educação</h3>
-              <p>
-                É a frente de cursos da Lapidar Clínica Multidisciplinar. Aqui,
-                compartilhamos com outros profissionais o que aplicamos no dia a
-                dia da clínica. O primeiro curso é sobre o
-                <span class="nq">VB-MAPP</span>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6B. A CLÍNICA -->
+      <!-- 6. QUEM VAI TE ENSINAR (Camila + clínica, igual ao site de ABA) -->
       <section
-        class="secao secao-nevoa"
-        id="clinica"
-        aria-labelledby="titulo-clinica"
+        class="secao secao-menta"
+        id="sobre"
+        aria-labelledby="titulo-sobre"
       >
-        <div class="wrap clinica-grade">
-          <img
-            class="foto clinica-foto"
-            src="img/clinica-fachada-725.webp"
-            srcset="img/clinica-fachada-400.webp 400w, img/clinica-fachada-725.webp 725w"
-            sizes="(min-width: 24.5em) 352px, calc(100vw - 2.5rem)"
-            width="725"
-            height="1088"
-            loading="lazy"
-            alt="Fachada da Lapidar Clínica Multidisciplinar em Senador Canedo, com o logo e a entrada verde"
-          />
-
+        <div class="wrap autora">
+          <div class="autora-fotos">
+            <img
+              class="f1"
+              src="img/clinica-fachada-725.webp"
+              srcset="img/clinica-fachada-400.webp 400w, img/clinica-fachada-725.webp 725w"
+              sizes="(min-width: 30em) 360px, 78vw"
+              width="725"
+              height="1088"
+              loading="lazy"
+              decoding="async"
+              alt="Fachada da Lapidar Clínica Multidisciplinar em Senador Canedo, com o logo e a entrada verde"
+            />
+            <img
+              class="f2"
+              src="img/camila-olegario-400.webp"
+              srcset="img/camila-olegario-400.webp 400w, img/camila-olegario.webp 800w"
+              sizes="(min-width: 30em) 212px, 46vw"
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              alt="Camila Olegario, psicóloga especialista em ABA, sorrindo em uma sala de atendimento da Lapidar"
+            />
+          </div>
           <div>
-            <h2 id="titulo-clinica">Um curso que nasce da prática clínica</h2>
+            <p class="autora-tag">Quem vai te ensinar</p>
+            <h2 id="titulo-sobre">Camila Olegario</h2>
             <p class="intro">
-              A Lapidar Clínica Multidisciplinar atende crianças e adolescentes
-              em Senador Canedo, Goiás, há mais de 1 ano. O que você aprende no
-              curso é o que a equipe aplica todos os dias com os pacientes.
+              Psicóloga especialista em ABA, com prática clínica diária no
+              atendimento de crianças autistas.
             </p>
-
-            <ul class="lista">
-              <li>
-                Terapia ABA, avaliação neuropsicológica, psicologia infantil,
-                fonoaudiologia e terapia ocupacional no mesmo lugar.
-              </li>
-              <li>
-                Atendimento a crianças com autismo (TEA), TDAH, TOD e outras
-                condições do neurodesenvolvimento.
-              </li>
-              <li>Intervenções baseadas em evidências científicas.</li>
+            <ul class="creds">
+              <li>Psicóloga · CRP 09/19734</li>
+              <li>Especialista em ABA</li>
+              <li>Lapidar Clínica Multidisciplinar</li>
             </ul>
-
-            <p class="clinica-endereco">
-              Rua Monteiro Lobato, Qd. 43, Lt. 32, Jardim Canedo I, Senador
-              Canedo (GO)
+            <p>
+              Camila atua na
+              <strong>Lapidar Clínica Multidisciplinar</strong>, em Senador
+              Canedo (GO).
             </p>
 
-            <p class="clinica-links">
+            <div class="links">
               <a
-                class="btn-contorno"
+                class="link-card"
                 href="https://www.lapidarclinica.com.br/"
                 target="_blank"
                 rel="noopener"
@@ -1846,17 +1834,18 @@
                 >Conheça a clínica</a
               >
               <a
-                class="btn-contorno"
+                class="link-card"
                 href="https://www.instagram.com/lapidarclinicamulti/"
                 target="_blank"
                 rel="noopener"
+                aria-label="Instagram da Lapidar Clínica: @lapidarclinicamulti"
                 ><svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" /></svg
                 >@lapidarclinicamulti</a
               >
-            </p>
+            </div>
           </div>
         </div>
       </section>
