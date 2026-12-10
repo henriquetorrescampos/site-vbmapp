@@ -1145,6 +1145,155 @@
         min-height: 52px;
       }
 
+      /* ---------- Trilha Lapidar Educação ---------- */
+      #trilha .wrap {
+        text-align: center;
+      }
+      #trilha h2 {
+        margin-inline: auto;
+      }
+      #trilha .intro {
+        margin-inline: auto;
+      }
+      .trilha-chapeu {
+        display: inline-block;
+        margin: 0 0 1.25rem;
+        padding: 0.45rem 1.1rem;
+        background: var(--branco);
+        border: 1px solid var(--linha);
+        border-radius: 999px;
+        font-family: var(--f-titulo);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--azul-texto);
+      }
+      .trilha-cards {
+        display: grid;
+        gap: 1.75rem;
+        margin-top: 3rem;
+        text-align: left;
+      }
+      .trilha-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem 1.6rem;
+        background: var(--branco);
+        border: 1px solid var(--linha);
+        border-radius: 18px;
+      }
+      .trilha-card--atual {
+        border: 3px solid var(--amarelo);
+        box-shadow: 0 18px 36px -22px rgba(14, 42, 68, 0.45);
+      }
+      .trilha-aqui {
+        position: absolute;
+        top: -1rem;
+        right: 1.5rem;
+        padding: 0.3rem 0.95rem;
+        background: var(--amarelo);
+        color: var(--marinho);
+        font-family: var(--f-titulo);
+        font-size: 0.95rem;
+        font-weight: 700;
+        border-radius: 999px;
+        box-shadow: 0 3px 0 var(--amarelo-sombra);
+      }
+      .trilha-icone {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        margin-bottom: 1.5rem;
+        border-radius: 12px;
+        background: #e3f0fa;
+        color: var(--azul-texto);
+      }
+      .trilha-icone--verde {
+        background: #ebf5df;
+        color: #4d7a1c;
+      }
+      .trilha-icone--amarelo {
+        background: #fff7e0;
+        color: #8a6510;
+      }
+      .trilha-icone svg {
+        width: 1.75rem;
+        height: 1.75rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .trilha-passo {
+        font-family: var(--f-titulo);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--suave);
+      }
+      .trilha-card h3 {
+        margin-top: 0.35rem;
+        font-size: 1.35rem;
+        color: var(--marinho);
+      }
+      .trilha-card p.trilha-texto {
+        margin-top: 0.75rem;
+        color: var(--suave);
+      }
+      .trilha-acao {
+        margin-top: auto;
+        padding-top: 1.5rem;
+      }
+      .trilha-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        padding: 0.6rem 1.15rem;
+        border: 2px solid var(--azul-texto);
+        border-radius: 12px;
+        color: var(--azul-texto);
+        font-family: var(--f-titulo);
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          background 0.15s ease,
+          color 0.15s ease;
+      }
+      .trilha-link:hover {
+        background: var(--azul-texto);
+        color: var(--branco);
+      }
+      .trilha-link svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .trilha-breve {
+        display: inline-block;
+        padding: 0.45rem 1rem;
+        border: 1.5px dashed #b9cbd9;
+        border-radius: 999px;
+        background: var(--nevoa);
+        color: var(--suave);
+        font-family: var(--f-titulo);
+        font-weight: 700;
+      }
+      @media (min-width: 56em) {
+        .trilha-cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
       /* ---------- Telas maiores ---------- */
       @media (min-width: 40em) {
         .formato {
@@ -1857,6 +2006,89 @@
               </p>
             </details>
           </div>
+        </div>
+      </section>
+
+      <!-- 9. TRILHA LAPIDAR EDUCAÇÃO
+       Os 3 cursos da trilha. Quando o curso de PEI for lançado, troque o
+       <span class="trilha-breve"> por um link igual ao do curso de ABA. -->
+      <section
+        class="secao secao-nevoa"
+        id="trilha"
+        aria-labelledby="titulo-trilha"
+      >
+        <div class="wrap">
+          <p class="trilha-chapeu">Trilha Lapidar Educação</p>
+          <h2 id="titulo-trilha">O segundo passo da trilha</h2>
+          <p class="intro">
+            Este é o segundo curso da trilha. Cada um responde a uma pergunta
+            diferente sobre a criança.
+          </p>
+
+          <ol class="trilha-cards">
+            <li class="trilha-card">
+              <span class="trilha-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+                  <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                  <path d="M9 7.5h6M9 11h6" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 1</p>
+              <h3>Descomplicando a <span class="nq">ABA</span></h3>
+              <p class="trilha-texto">
+                Para entender como a criança aprende. ABA é a Análise do
+                Comportamento Aplicada, a base das intervenções no autismo.
+              </p>
+              <p class="trilha-acao">
+                <a
+                  class="trilha-link"
+                  href="https://descomplicaaba.com.br/"
+                  target="_blank"
+                  rel="noopener"
+                  >Conhecer o curso de ABA
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </p>
+            </li>
+            <li class="trilha-card trilha-card--atual" aria-current="step">
+              <span class="trilha-aqui">Você está aqui</span>
+              <span class="trilha-icone trilha-icone--verde" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="m8.5 12.3 2.4 2.4 4.6-5" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 2</p>
+              <h3>Descomplicando o <span class="nq">VB-MAPP</span></h3>
+              <p class="trilha-texto">
+                Para descobrir o que ela já sabe. O
+                <span class="nq">VB-MAPP</span> é uma avaliação de marcos de
+                linguagem, aprendizagem e habilidades sociais.
+              </p>
+            </li>
+            <li class="trilha-card">
+              <span class="trilha-icone trilha-icone--amarelo" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
+                  <path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" />
+                  <path d="M21.5 9v5" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 3</p>
+              <h3>Descomplicando o <span class="nq">PEI</span></h3>
+              <p class="trilha-texto">
+                Para decidir o que ensinar, como ensinar e como medir. O PEI
+                junta tudo em um plano único para a equipe, a família e a
+                escola.
+              </p>
+              <p class="trilha-acao">
+                <span class="trilha-breve">Em breve</span>
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
