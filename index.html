@@ -1374,12 +1374,26 @@
       }
     </style>
     <!-- Sempre que alterar o script.js, aumente o número (?v=7, ?v=8...). -->
-    <script src="script.js?v=7" defer></script>
+    <script src="script.js?v=8" defer></script>
 
     <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
   Cole aqui os códigos que vão no <head>:
   Meta Pixel, Google Analytics (gtag.js), Google Tag Manager, TikTok Pixel etc.
 ======================================================================= -->
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '2093923117932965');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt=""
+      src="https://www.facebook.com/tr?id=2093923117932965&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- Fim do Meta Pixel -->
   </head>
 
   <body>

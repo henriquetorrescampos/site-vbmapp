@@ -24,7 +24,7 @@
      Depois de colar o pixel no index.html, descomente a linha da ferramenta que você usa. */
   botoes.forEach(function (b) {
     b.addEventListener("click", function () {
-      // if (window.fbq) fbq("track", "InitiateCheckout");
+      if (window.fbq) fbq("track", "InitiateCheckout");
       // if (window.gtag) gtag("event", "begin_checkout");
     });
   });
