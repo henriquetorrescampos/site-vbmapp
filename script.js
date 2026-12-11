@@ -43,23 +43,6 @@
     document.querySelectorAll("[data-esconde-barra]").forEach(function (el) { observador.observe(el); });
   }
 
-  /* ============ 4. VÍDEO: CARREGA O YOUTUBE SÓ AO CLICAR NA CAPA ============ */
-  document.querySelectorAll("[data-video]").forEach(function (capa) {
-    capa.addEventListener("click", function () {
-      var iframe = document.createElement("iframe");
-      iframe.className = "foto video-aula video-hero";
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + capa.dataset.video + "?rel=0&autoplay=1";
-      iframe.title = "Curso VB-MAPP na prática: aula de boas-vindas com a Camila";
-      iframe.width = 1280;
-      iframe.height = 720;
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allowFullscreen = true;
-      capa.replaceWith(iframe);
-      iframe.focus();
-    });
-  });
-
   /* Ano do rodapé sempre atualizado */
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();

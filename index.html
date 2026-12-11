@@ -154,7 +154,7 @@
     <!-- Fontes hospedadas no próprio site (pasta fonts/), sem depender do Google Fonts -->
     <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="img/capa-video.webp" imagesrcset="img/capa-video-480.webp 480w, img/capa-video-720.webp 720w, img/capa-video.webp 960w" imagesizes="(min-width: 60em) 580px, calc(100vw - 2.5rem)" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="img/camila-hero-960.webp" imagesrcset="img/camila-hero-480.webp 480w, img/camila-hero-720.webp 720w, img/camila-hero-960.webp 960w" imagesizes="(min-width: 30em) 416px, calc(100vw - 2.5rem)" />
     <!-- CSS do site. Fica aqui dentro do HTML (e não num arquivo separado) para a
      página aparecer mais rápido no celular: o navegador não precisa esperar
      baixar outro arquivo antes de mostrar o conteúdo. -->
@@ -533,104 +533,16 @@
         letter-spacing: -0.01em;
       }
 
-      /* ---------- Solução ---------- */
-      .solucao-grade {
-        display: grid;
-        gap: 2.5rem;
-      }
-      .pontos {
-        display: grid;
-        gap: 1.4rem;
-        margin-top: 2rem;
-      }
-      .ponto {
-        display: grid;
-        grid-template-columns: 1rem 1fr;
-        column-gap: 0.9rem;
-      }
-      .ponto::before {
-        content: "";
-        grid-row: 1 / span 2;
-        width: 1rem;
-        height: 1rem;
-        margin-top: 0.3rem;
-        border-radius: 4px;
-        background: var(--verde);
-      }
-      .ponto:nth-child(2)::before {
-        background: var(--amarelo);
-      }
-      .ponto:nth-child(3)::before {
-        background: var(--azul);
-      }
-      .ponto h3 {
-        font-size: 1.3rem;
-      }
-      .ponto p {
-        margin-top: 0.3rem;
-        max-width: 30.4em;
-        color: var(--suave);
-      }
-      .video-aula {
+      .hero-foto {
         display: block;
+        max-width: 26rem;
         height: auto;
-        aspect-ratio: 16/9;
-        border: 0;
-        background: #000;
-      }
-      .video-capa {
-        position: relative;
-        padding: 0;
-        overflow: hidden;
-        cursor: pointer;
-      }
-      .video-capa img {
-        display: block;
-        width: 100%;
-        height: 100%;
+        aspect-ratio: 4/5;
         object-fit: cover;
-      }
-      .video-play {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        background: rgba(0, 0, 0, 0.12);
-        transition: background-color 0.2s ease;
-      }
-      .video-play svg {
-        width: 68px;
-        height: 48px;
-        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
-        transition: transform 0.2s ease;
-      }
-      .video-capa:hover .video-play,
-      .video-capa:focus-visible .video-play {
-        background: rgba(0, 0, 0, 0);
-      }
-      .video-capa:hover .video-play svg,
-      .video-capa:focus-visible .video-play svg {
-        transform: scale(1.1);
-      }
-      .video-hero {
+        justify-self: center;
+        margin-inline: auto;
         border: 1px solid rgba(255, 255, 255, 0.14);
         box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55);
-      }
-      .oque {
-        margin-top: 0;
-        padding: 1.4rem;
-        background: var(--branco);
-        border: 1px solid var(--linha);
-        border-radius: 16px;
-      }
-      .oque h3 {
-        font-size: 1.2rem;
-      }
-      .oque p {
-        margin-top: 0.5rem;
-        font-size: 1rem;
-        line-height: 1.55;
-        color: var(--suave);
       }
 
       /* ---------- O que você vai aprender ---------- */
@@ -1382,12 +1294,6 @@
           align-items: center;
           gap: 3rem;
         }
-        .solucao-grade {
-          grid-template-columns: 1.05fr 0.95fr;
-          align-items: center;
-          gap: 4rem;
-        }
-
       }
       @media (min-width: 64em) {
         .etapas {
@@ -1426,7 +1332,7 @@
       }
     </style>
     <!-- Sempre que alterar o script.js, aumente o número (?v=7, ?v=8...). -->
-    <script src="script.js?v=6" defer></script>
+    <script src="script.js?v=7" defer></script>
 
     <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
   Cole aqui os códigos que vão no <head>:
@@ -1488,90 +1394,17 @@
             </ul>
           </div>
 
-          <!-- VÍDEO 1: aula de boas-vindas ao curso VB-MAPP -->
-          <!-- Mostra só a capa; o player do YouTube carrega ao clicar (deixa a página mais rápida) -->
-          <button
-            class="foto video-aula video-hero video-capa"
-            type="button"
-            data-video="pEIPLCZW5cE"
-            aria-label="Assistir à aula de boas-vindas do curso VB-MAPP"
-          >
-            <img
-              src="img/capa-video.webp"
-              srcset="img/capa-video-480.webp 480w, img/capa-video-720.webp 720w, img/capa-video.webp 960w"
-              sizes="(min-width: 60em) 580px, calc(100vw - 2.5rem)"
-              width="960"
-              height="540"
-              alt=""
-              fetchpriority="high"
-            />
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 68 48" width="68" height="48">
-                <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#E2312C" />
-                <path d="M45 24 27 14v20z" fill="#fff" />
-              </svg>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 3. SOLUÇÃO -->
-      <section
-        class="secao secao-nevoa"
-        id="solucao"
-        aria-labelledby="titulo-solucao"
-      >
-        <div class="wrap solucao-grade">
-          <div>
-            <h2 id="titulo-solucao">
-              Do que é o <span class="nq">VB-MAPP</span> à aplicação, em um só
-              curso
-            </h2>
-            <p class="intro">
-              A psicóloga Camila Olegario explica o protocolo e mostra como
-              aplicá-lo, com exemplos reais.
-            </p>
-
-            <div class="pontos">
-              <div class="ponto">
-                <h3>Entenda antes de aplicar</h3>
-                <p>
-                  Saiba o que o <span class="nq">VB-MAPP</span> avalia e por que
-                  aplicá-lo é tão importante no atendimento.
-                </p>
-              </div>
-              <div class="ponto">
-                <h3>Veja a aplicação na prática</h3>
-                <p>
-                  Exemplos reais mostram o protocolo em uso, além do que está no
-                  manual.
-                </p>
-              </div>
-              <div class="ponto">
-                <h3>Estude no seu ritmo</h3>
-                <p>
-                  Aulas gravadas, com 1 ano de acesso para rever sempre que
-                  precisar.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="solucao-lado">
-            <aside class="oque" aria-labelledby="titulo-oque">
-              <h3 id="titulo-oque">
-                O que é o <span class="nq">VB-MAPP</span>
-              </h3>
-              <p>
-                Criado por Mark L. Sundberg, o <span class="nq">VB-MAPP</span> é
-                um protocolo de avaliação (também escrito VBMAPP ou VB MAPP)
-                baseado na análise do comportamento verbal de B. F. Skinner. Ele
-                reúne 170 marcos do desenvolvimento em 3 níveis, uma avaliação
-                de 24 barreiras de aprendizagem e uma avaliação de transição com
-                18 áreas.
-              </p>
-            </aside>
-          </div>
+          <!-- FOTO: Camila Olegario no hero -->
+          <img
+            class="foto hero-foto"
+            src="img/camila-hero-960.webp"
+            srcset="img/camila-hero-480.webp 480w, img/camila-hero-720.webp 720w, img/camila-hero-960.webp 960w"
+            sizes="(min-width: 30em) 416px, calc(100vw - 2.5rem)"
+            width="960"
+            height="1200"
+            alt="Camila Olegario, psicóloga e professora do curso VB-MAPP, sorrindo em frente ao logo da Lapidar"
+            fetchpriority="high"
+          />
         </div>
       </section>
 
@@ -1771,7 +1604,90 @@
         </div>
       </section>
 
-      <!-- 6. QUEM VAI TE ENSINAR (Camila + clínica, igual ao site de ABA) -->
+      <!-- 6. TRILHA LAPIDAR EDUCAÇÃO
+       Os 3 cursos da trilha. Quando o curso de PEI for lançado, troque o
+       <span class="trilha-breve"> por um link igual ao do curso de ABA. -->
+      <section
+        class="secao"
+        id="trilha"
+        aria-labelledby="titulo-trilha"
+      >
+        <div class="wrap">
+          <p class="trilha-chapeu">Trilha Lapidar Educação</p>
+          <h2 id="titulo-trilha">O segundo passo da trilha</h2>
+          <p class="intro">
+            Este é o segundo curso da trilha. Cada um responde a uma pergunta
+            diferente sobre a criança.
+          </p>
+
+          <ol class="trilha-cards">
+            <li class="trilha-card">
+              <span class="trilha-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+                  <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                  <path d="M9 7.5h6M9 11h6" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 1</p>
+              <h3>Descomplicando a <span class="nq">ABA</span></h3>
+              <p class="trilha-texto">
+                Para entender como a criança aprende. ABA é a Análise do
+                Comportamento Aplicada, a base das intervenções no autismo.
+              </p>
+              <p class="trilha-acao">
+                <a
+                  class="trilha-link"
+                  href="https://descomplicaaba.com.br/"
+                  target="_blank"
+                  rel="noopener"
+                  >Conhecer o curso de ABA
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </p>
+            </li>
+            <li class="trilha-card trilha-card--atual" aria-current="step">
+              <span class="trilha-aqui">Você está aqui</span>
+              <span class="trilha-icone trilha-icone--verde" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="m8.5 12.3 2.4 2.4 4.6-5" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 2</p>
+              <h3>Descomplicando o <span class="nq">VB-MAPP</span></h3>
+              <p class="trilha-texto">
+                Para descobrir o que ela já sabe. O
+                <span class="nq">VB-MAPP</span> é uma avaliação de marcos de
+                linguagem, aprendizagem e habilidades sociais.
+              </p>
+            </li>
+            <li class="trilha-card">
+              <span class="trilha-icone trilha-icone--amarelo" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
+                  <path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" />
+                  <path d="M21.5 9v5" />
+                </svg>
+              </span>
+              <p class="trilha-passo">Passo 3</p>
+              <h3>Descomplicando o <span class="nq">PEI</span></h3>
+              <p class="trilha-texto">
+                Para decidir o que ensinar, como ensinar e como medir. O PEI
+                junta tudo em um plano único para a equipe, a família e a
+                escola.
+              </p>
+              <p class="trilha-acao">
+                <span class="trilha-breve">Em breve</span>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 7. QUEM VAI TE ENSINAR (Camila + clínica, igual ao site de ABA) -->
       <section
         class="secao secao-menta"
         id="sobre"
@@ -1850,7 +1766,7 @@
         </div>
       </section>
 
-      <!-- 7. OFERTA -->
+      <!-- 8. OFERTA -->
       <section
         class="secao oferta escuro"
         id="oferta"
@@ -1918,7 +1834,7 @@
         </div>
       </section>
 
-      <!-- 8. FAQ -->
+      <!-- 9. FAQ -->
       <section class="secao" id="faq" aria-labelledby="titulo-faq">
         <div class="wrap">
           <h2 id="titulo-faq">Perguntas frequentes</h2>
@@ -1995,89 +1911,6 @@
               </p>
             </details>
           </div>
-        </div>
-      </section>
-
-      <!-- 9. TRILHA LAPIDAR EDUCAÇÃO
-       Os 3 cursos da trilha. Quando o curso de PEI for lançado, troque o
-       <span class="trilha-breve"> por um link igual ao do curso de ABA. -->
-      <section
-        class="secao secao-nevoa"
-        id="trilha"
-        aria-labelledby="titulo-trilha"
-      >
-        <div class="wrap">
-          <p class="trilha-chapeu">Trilha Lapidar Educação</p>
-          <h2 id="titulo-trilha">O segundo passo da trilha</h2>
-          <p class="intro">
-            Este é o segundo curso da trilha. Cada um responde a uma pergunta
-            diferente sobre a criança.
-          </p>
-
-          <ol class="trilha-cards">
-            <li class="trilha-card">
-              <span class="trilha-icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
-                  <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
-                  <path d="M9 7.5h6M9 11h6" />
-                </svg>
-              </span>
-              <p class="trilha-passo">Passo 1</p>
-              <h3>Descomplicando a <span class="nq">ABA</span></h3>
-              <p class="trilha-texto">
-                Para entender como a criança aprende. ABA é a Análise do
-                Comportamento Aplicada, a base das intervenções no autismo.
-              </p>
-              <p class="trilha-acao">
-                <a
-                  class="trilha-link"
-                  href="https://descomplicaaba.com.br/"
-                  target="_blank"
-                  rel="noopener"
-                  >Conhecer o curso de ABA
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
-              </p>
-            </li>
-            <li class="trilha-card trilha-card--atual" aria-current="step">
-              <span class="trilha-aqui">Você está aqui</span>
-              <span class="trilha-icone trilha-icone--verde" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="8.5" />
-                  <path d="m8.5 12.3 2.4 2.4 4.6-5" />
-                </svg>
-              </span>
-              <p class="trilha-passo">Passo 2</p>
-              <h3>Descomplicando o <span class="nq">VB-MAPP</span></h3>
-              <p class="trilha-texto">
-                Para descobrir o que ela já sabe. O
-                <span class="nq">VB-MAPP</span> é uma avaliação de marcos de
-                linguagem, aprendizagem e habilidades sociais.
-              </p>
-            </li>
-            <li class="trilha-card">
-              <span class="trilha-icone trilha-icone--amarelo" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
-                  <path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" />
-                  <path d="M21.5 9v5" />
-                </svg>
-              </span>
-              <p class="trilha-passo">Passo 3</p>
-              <h3>Descomplicando o <span class="nq">PEI</span></h3>
-              <p class="trilha-texto">
-                Para decidir o que ensinar, como ensinar e como medir. O PEI
-                junta tudo em um plano único para a equipe, a família e a
-                escola.
-              </p>
-              <p class="trilha-acao">
-                <span class="trilha-breve">Em breve</span>
-              </p>
-            </li>
-          </ol>
         </div>
       </section>
     </main>
