@@ -152,9 +152,29 @@
     />
 
     <!-- Fontes hospedadas no próprio site (pasta fonts/), sem depender do Google Fonts -->
-    <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="img/camila-hero-960.webp" imagesrcset="img/camila-hero-480.webp 480w, img/camila-hero-720.webp 720w, img/camila-hero-960.webp 960w" imagesizes="(min-width: 30em) 416px, calc(100vw - 2.5rem)" />
+    <link
+      rel="preload"
+      href="fonts/red-hat-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/red-hat-text.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      href="img/camila-hero-960.webp"
+      imagesrcset="img/camila-hero-480.webp 480w, img/camila-hero-720.webp 720w, img/camila-hero-960.webp 960w"
+      imagesizes="(min-width: 30em) 416px, calc(100vw - 2.5rem)"
+    />
     <!-- CSS do site. Fica aqui dentro do HTML (e não num arquivo separado) para a
      página aparecer mais rápido no celular: o navegador não precisa esperar
      baixar outro arquivo antes de mostrar o conteúdo. -->
@@ -181,9 +201,11 @@
         --branco: #ffffff;
         --texto-escuro: #d6e3ee; /* texto secundário em fundo escuro */
         --f-titulo:
-          "Red Hat Display", "Red Hat Display Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          "Red Hat Display", "Red Hat Display Fallback", system-ui,
+          -apple-system, "Segoe UI", Roboto, sans-serif;
         --f-texto:
-          "Red Hat Text", "Red Hat Text Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          "Red Hat Text", "Red Hat Text Fallback", system-ui, -apple-system,
+          "Segoe UI", Roboto, sans-serif;
         --largura: 1120px;
       }
 
@@ -207,7 +229,8 @@
          carrega, o texto já ocupa o mesmo espaço e nada "pula" na tela. */
       @font-face {
         font-family: "Red Hat Display Fallback";
-        src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+        src:
+          local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
         size-adjust: 97%;
         ascent-override: 105%;
         descent-override: 31%;
@@ -215,7 +238,8 @@
       }
       @font-face {
         font-family: "Red Hat Text Fallback";
-        src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+        src:
+          local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
         size-adjust: 100.5%;
         ascent-override: 101.5%;
         descent-override: 30%;
@@ -1382,21 +1406,44 @@
 ======================================================================= -->
     <!-- Meta Pixel -->
     <script>
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-      document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '2093923117932965');
-      fbq('track', 'PageView');
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "2093923117932965");
+      fbq("track", "PageView");
     </script>
-    <noscript><img height="1" width="1" style="display:none" alt=""
-      src="https://www.facebook.com/tr?id=2093923117932965&ev=PageView&noscript=1"
-    /></noscript>
     <!-- Fim do Meta Pixel -->
   </head>
 
   <body>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=2093923117932965&ev=PageView&noscript=1"
+    /></noscript>
     <!-- ====================== PIXEL E ANALYTICS (BODY) ======================
   Cole aqui o trecho <noscript> do Google Tag Manager ou do Meta Pixel.
 ======================================================================= -->
@@ -1440,7 +1487,10 @@
               protocolo, como ele funciona e como aplicar, com exemplos reais.
             </p>
             <p class="hero-cta" data-esconde-barra>
-              <a class="btn btn--pulse" href="https://pay.kiwify.com.br/oub3qMp" data-cta
+              <a
+                class="btn btn--pulse"
+                href="https://pay.kiwify.com.br/oub3qMp"
+                data-cta
                 >Garantir meu acesso</a
               >
             </p>
@@ -1455,7 +1505,11 @@
             <img
               class="foto hero-foto"
               src="img/camila-hero-960.webp"
-              srcset="img/camila-hero-480.webp 480w, img/camila-hero-720.webp 720w, img/camila-hero-960.webp 960w"
+              srcset="
+                img/camila-hero-480.webp 480w,
+                img/camila-hero-720.webp 720w,
+                img/camila-hero-960.webp 960w
+              "
               sizes="(min-width: 30em) 416px, calc(100vw - 2.5rem)"
               width="960"
               height="1200"
@@ -1671,11 +1725,7 @@
       <!-- 6. TRILHA LAPIDAR EDUCAÇÃO
        Os 3 cursos da trilha. Quando o curso de PEI for lançado, troque o
        <span class="trilha-breve"> por um link igual ao do curso de ABA. -->
-      <section
-        class="secao"
-        id="trilha"
-        aria-labelledby="titulo-trilha"
-      >
+      <section class="secao" id="trilha" aria-labelledby="titulo-trilha">
         <div class="wrap">
           <p class="trilha-chapeu">Trilha Lapidar Educação</p>
           <h2 id="titulo-trilha">O segundo passo da trilha</h2>
@@ -1688,7 +1738,9 @@
             <li class="trilha-card">
               <span class="trilha-icone" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+                  <path
+                    d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                  />
                   <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
                   <path d="M9 7.5h6M9 11h6" />
                 </svg>
@@ -1729,7 +1781,10 @@
               </p>
             </li>
             <li class="trilha-card">
-              <span class="trilha-icone trilha-icone--amarelo" aria-hidden="true">
+              <span
+                class="trilha-icone trilha-icone--amarelo"
+                aria-hidden="true"
+              >
                 <svg viewBox="0 0 24 24">
                   <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
                   <path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" />
@@ -1762,7 +1817,10 @@
             <img
               class="f1"
               src="img/clinica-fachada-725.webp"
-              srcset="img/clinica-fachada-400.webp 400w, img/clinica-fachada-725.webp 725w"
+              srcset="
+                img/clinica-fachada-400.webp 400w,
+                img/clinica-fachada-725.webp 725w
+              "
               sizes="(min-width: 30em) 360px, 78vw"
               width="725"
               height="1088"
@@ -1773,7 +1831,10 @@
             <img
               class="f2"
               src="img/camila-olegario-400.webp"
-              srcset="img/camila-olegario-400.webp 400w, img/camila-olegario.webp 800w"
+              srcset="
+                img/camila-olegario-400.webp 400w,
+                img/camila-olegario.webp     800w
+              "
               sizes="(min-width: 30em) 212px, 46vw"
               width="800"
               height="1000"
@@ -1863,7 +1924,10 @@
               </p>
               <p class="preco-por">por apenas</p>
               <p class="preco">R$&nbsp;49,90</p>
-              <a class="btn btn--pulse" href="https://pay.kiwify.com.br/oub3qMp" data-cta
+              <a
+                class="btn btn--pulse"
+                href="https://pay.kiwify.com.br/oub3qMp"
+                data-cta
                 >Garantir meu acesso</a
               >
               <p class="acesso-imediato">
@@ -1995,7 +2059,10 @@
 
     <!-- Barra fixa com o botão, só no celular -->
     <div class="barra" id="barra">
-      <a class="btn btn--pulse" href="https://pay.kiwify.com.br/oub3qMp" data-cta
+      <a
+        class="btn btn--pulse"
+        href="https://pay.kiwify.com.br/oub3qMp"
+        data-cta
         >Garantir meu acesso</a
       >
     </div>
