@@ -95,6 +95,15 @@
             "provider": { "@id": "https://descomplicanvbmapp.com.br/#org" },
             "author": { "@id": "https://descomplicanvbmapp.com.br/#camila" },
             "educationalCredentialAwarded": "Certificado de conclusão",
+            "syllabusSections": [
+              { "@type": "Syllabus", "name": "Introdução ao VB-MAPP", "description": "1 aula" },
+              { "@type": "Syllabus", "name": "Avaliação de marcos", "description": "15 aulas" },
+              { "@type": "Syllabus", "name": "Além dos marcos: barreiras e transição", "description": "2 aulas" },
+              { "@type": "Syllabus", "name": "Do marco à habilidade: análise de tarefas", "description": "1 aula" },
+              { "@type": "Syllabus", "name": "Registro e leitura dos resultados", "description": "2 aulas: registro de avaliação no protocolo e construção de gráficos" },
+              { "@type": "Syllabus", "name": "Da avaliação à intervenção", "description": "2 aulas: relatório VB-MAPP e Plano de Ensino Individualizado" },
+              { "@type": "Syllabus", "name": "Bônus: estudo de caso", "description": "1 aula" }
+            ],
             "description": "Curso VB-MAPP online com 24 videoaulas e certificado de conclusão: o que é o protocolo, como funciona e como aplicar, com exemplos reais. Para psicólogos, fonoaudiólogos, terapeutas ocupacionais, fisioterapeutas e assistentes terapêuticos.",
             "image": "https://descomplicanvbmapp.com.br/img/compartilhamento.jpg?v=2",
             "brand": { "@type": "Brand", "name": "Lapidar Educação" },
@@ -493,18 +502,22 @@
         flex-wrap: wrap;
         align-items: baseline;
         gap: 0.1rem 0.6rem;
+        width: fit-content;
         margin-top: 1.5rem;
+        padding: 0.6rem 1rem;
+        background: var(--branco);
+        color: var(--marinho);
+        border-radius: 12px;
       }
       .hero-preco-de {
         font-size: 1rem;
-        color: var(--texto-escuro);
+        color: var(--suave);
       }
       .hero-preco strong {
         font-family: var(--f-titulo);
-        font-size: 2rem;
+        font-size: 2.1rem;
         font-weight: 800;
         line-height: 1.1;
-        color: var(--amarelo);
       }
       .hero-cta {
         margin-top: 0.9rem;
@@ -685,6 +698,24 @@
       }
       .etapa p {
         margin-top: 0.3rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--suave);
+      }
+      .etapa:nth-child(6) .etapa-num {
+        background: var(--amarelo);
+      }
+      .etapa--bonus {
+        background: var(--nevoa);
+      }
+      .etapa .etapa-qtd {
+        font-weight: 700;
+        color: var(--azul-texto);
+      }
+      .etapa-aulas {
+        margin-top: 0.5rem;
+        padding-left: 1.1rem;
+        list-style: disc;
         font-size: 1rem;
         line-height: 1.5;
         color: var(--suave);
@@ -1162,6 +1193,16 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem 1.5rem;
+        margin-top: 0.75rem;
+      }
+      .rodape-links button {
+        padding: 0;
+        background: none;
+        border: 0;
+        font: inherit;
+        color: var(--branco);
+        text-decoration: underline;
+        cursor: pointer;
       }
 
       /* ---------- Barra fixa no celular ---------- */
@@ -1394,11 +1435,13 @@
       }
       @media (min-width: 64em) {
         .etapas {
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(3, 1fr);
         }
         .etapa {
-          grid-template-columns: 1fr;
           padding: 1.4rem;
+        }
+        .etapa--bonus {
+          grid-column: 1 / -1;
         }
       }
       @media (max-width: 47.99em) {
@@ -1434,54 +1477,15 @@
     <!-- Sempre que alterar o script.js, aumente o número (?v=7, ?v=8...). -->
     <script src="script.js?v=8" defer></script>
 
-    <!-- ====================== PIXEL E ANALYTICS (HEAD) ======================
-  Cole aqui os códigos que vão no <head>:
-  Meta Pixel, Google Analytics (gtag.js), Google Tag Manager, TikTok Pixel etc.
+    <!-- ====================== META PIXEL E COOKIES ======================
+  O Meta Pixel fica no consentimento.js e só carrega depois que a pessoa aceita
+  os cookies. Não cole códigos de rastreamento direto aqui: eles rodariam sem
+  consentimento. Ao alterar o arquivo, aumente o número (?v=2, ?v=3...).
 ======================================================================= -->
-    <!-- Meta Pixel -->
-    <script>
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod
-            ? n.callMethod.apply(n, arguments)
-            : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = "2.0";
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(
-        window,
-        document,
-        "script",
-        "https://connect.facebook.net/en_US/fbevents.js",
-      );
-      fbq("init", "2093923117932965");
-      fbq("track", "PageView");
-    </script>
-    <!-- Fim do Meta Pixel -->
+    <script src="consentimento.js?v=1" defer></script>
   </head>
 
   <body>
-    <noscript
-      ><img
-        height="1"
-        width="1"
-        style="display: none"
-        alt=""
-        src="https://www.facebook.com/tr?id=2093923117932965&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- ====================== PIXEL E ANALYTICS (BODY) ======================
-  Cole aqui o trecho <noscript> do Google Tag Manager ou do Meta Pixel.
-======================================================================= -->
-
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topo">
@@ -1566,50 +1570,80 @@
         </div>
       </section>
 
-      <!-- 4. O QUE ESTÁ INCLUÍDO
-       Os títulos abaixo seguem o conteúdo do curso. Se os módulos tiverem
-       outros nomes na Kiwify, troque aqui para ficarem iguais. -->
+      <!-- 4. EMENTA
+       Os módulos seguem a área de membros da Kiwify. Se mudar lá, mude aqui
+       e também em "syllabusSections", nos dados do Google no topo do arquivo. -->
       <section class="secao" id="incluido" aria-labelledby="titulo-incluido">
         <div class="wrap">
           <h2 id="titulo-incluido">O que você vai aprender</h2>
           <p class="intro">
-            São 24 videoaulas, do conceito à aplicação, com certificado de
-            conclusão.
+            São 24 videoaulas em 6 módulos, mais um bônus. O curso vai do
+            conceito ao plano de ensino.
           </p>
 
           <ol class="etapas">
             <li class="etapa">
               <span class="etapa-num" aria-hidden="true">1</span>
               <div>
-                <h3>O que é o <span class="nq">VB-MAPP</span></h3>
-                <p>O que é o protocolo e o que ele avalia.</p>
+                <h3>Introdução ao <span class="nq">VB-MAPP</span></h3>
+                <p class="etapa-qtd">1 aula</p>
+                <p>O que é o protocolo, o que ele avalia e por que aplicar.</p>
               </div>
             </li>
             <li class="etapa">
               <span class="etapa-num" aria-hidden="true">2</span>
               <div>
-                <h3>Por que aplicar</h3>
-                <p>
-                  Por que aplicar o <span class="nq">VB-MAPP</span> é tão
-                  importante no atendimento.
-                </p>
+                <h3>Avaliação de marcos</h3>
+                <p class="etapa-qtd">15 aulas</p>
+                <p>A parte mais completa do curso: como avaliar os marcos do protocolo.</p>
               </div>
             </li>
             <li class="etapa">
               <span class="etapa-num" aria-hidden="true">3</span>
               <div>
-                <h3>Como o protocolo funciona</h3>
-                <p>
-                  Como o <span class="nq">VB-MAPP</span> está organizado e como
-                  cada parte funciona.
-                </p>
+                <h3>Além dos marcos: barreiras e transição</h3>
+                <p class="etapa-qtd">2 aulas</p>
+                <p>As outras avaliações do protocolo, que completam a visão sobre a criança.</p>
               </div>
             </li>
             <li class="etapa">
               <span class="etapa-num" aria-hidden="true">4</span>
               <div>
-                <h3>Como aplicar na prática</h3>
-                <p>A aplicação do protocolo, com exemplos reais.</p>
+                <h3>Do marco à habilidade: análise de tarefas</h3>
+                <p class="etapa-qtd">1 aula</p>
+                <p>Como dividir um marco em habilidades menores.</p>
+              </div>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">5</span>
+              <div>
+                <h3>Registro e leitura dos resultados</h3>
+                <p class="etapa-qtd">2 aulas</p>
+                <p>Como organizar o que você observou na avaliação.</p>
+                <ul class="etapa-aulas">
+                  <li>Registro de avaliação no protocolo</li>
+                  <li>Construção de gráficos</li>
+                </ul>
+              </div>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">6</span>
+              <div>
+                <h3>Da avaliação à intervenção</h3>
+                <p class="etapa-qtd">2 aulas</p>
+                <p>Como transformar o resultado em plano de trabalho.</p>
+                <ul class="etapa-aulas">
+                  <li>Relatório <span class="nq">VB-MAPP</span></li>
+                  <li>Plano de Ensino Individualizado</li>
+                </ul>
+              </div>
+            </li>
+            <li class="etapa etapa--bonus">
+              <span class="etapa-num" aria-hidden="true">+</span>
+              <div>
+                <h3>Bônus: estudo de caso</h3>
+                <p class="etapa-qtd">1 aula</p>
+                <p>Um caso para ver o conteúdo do curso aplicado.</p>
               </div>
             </li>
           </ol>
@@ -1952,12 +1986,11 @@
             <div>
               <h3>Descomplicando <span class="nq">VB-MAPP</span></h3>
               <ul class="lista">
-                <li>
-                  O que é o <span class="nq">VB-MAPP</span> e por que aplicar
-                </li>
-                <li>Como o protocolo funciona</li>
-                <li>Aplicação na prática, com exemplos reais</li>
-                <li>24 videoaulas</li>
+                <li>24 videoaulas em 6 módulos</li>
+                <li>Avaliação de marcos, barreiras e transição</li>
+                <li>Registro, gráficos e relatório</li>
+                <li>Plano de Ensino Individualizado</li>
+                <li>Bônus: estudo de caso</li>
                 <li>Certificado de conclusão</li>
                 <li>1 ano de acesso</li>
               </ul>
@@ -2050,8 +2083,8 @@
             <details>
               <summary><h3>Quantas aulas tem o curso?</h3></summary>
               <p>
-                São 24 videoaulas gravadas, que vão do conceito do protocolo à
-                aplicação na prática.
+                São 24 videoaulas gravadas: 23 em 6 módulos e 1 bônus com estudo
+                de caso.
               </p>
             </details>
             <details>
@@ -2111,6 +2144,10 @@
           <p class="rodape-aviso">
             O curso não inclui o protocolo <span class="nq">VB-MAPP</span>, que
             é obra de Mark L. Sundberg e deve ser adquirido separadamente.
+          </p>
+          <p class="rodape-links">
+            <a href="politica-de-privacidade.html">Política de Privacidade</a>
+            <button type="button" data-cookies>Preferências de cookies</button>
           </p>
         </div>
       </div>
