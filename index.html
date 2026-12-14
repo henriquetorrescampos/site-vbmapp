@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- ============================ SEO: GOOGLE ============================ -->
-    <title>Curso VB-MAPP Online na Prática | Lapidar Educação</title>
+    <title>Curso VB-MAPP Online: Descomplicando VB-MAPP | Lapidar</title>
     <meta
       name="description"
-      content="Curso VB-MAPP online em videoaulas: o que é o protocolo, como funciona e como aplicar, com exemplos reais. Para psicólogos, fonos, TOs, fisios e ATs."
+      content="Curso VB-MAPP online com 24 videoaulas e certificado: o que é o protocolo e como aplicar na prática. Para psicólogos, fonos, TOs, fisios e ATs."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0E2A44" />
@@ -54,7 +54,7 @@
             "@type": "WebSite",
             "@id": "https://descomplicanvbmapp.com.br/#site",
             "url": "https://descomplicanvbmapp.com.br/",
-            "name": "Descomplica VB-MAPP",
+            "name": "Descomplicando VB-MAPP",
             "inLanguage": "pt-BR",
             "publisher": { "@id": "https://descomplicanvbmapp.com.br/#org" }
           },
@@ -72,17 +72,30 @@
             "sameAs": ["https://www.instagram.com/lapidarclinicamulti/"]
           },
           {
+            "@type": "Person",
+            "@id": "https://descomplicanvbmapp.com.br/#camila",
+            "name": "Camila Olegario",
+            "jobTitle": "Psicóloga e neuropsicóloga",
+            "description": "Psicóloga (CRP 09/19734), neuropsicóloga e especialista em ABA. Professora do curso Descomplicando VB-MAPP.",
+            "image": "https://descomplicanvbmapp.com.br/img/camila-olegario.webp",
+            "knowsAbout": ["VB-MAPP", "Análise do Comportamento Aplicada (ABA)", "Neuropsicologia", "Autismo"],
+            "worksFor": { "@id": "https://descomplicanvbmapp.com.br/#org" }
+          },
+          {
             "@type": ["Product", "Course"],
             "@id": "https://descomplicanvbmapp.com.br/#curso",
-            "name": "Curso VB-MAPP na prática",
+            "name": "Descomplicando VB-MAPP",
             "alternateName": [
+              "Curso Descomplicando VB-MAPP",
               "Curso VB-MAPP",
               "Curso VBMAPP",
               "Curso VB MAPP online"
             ],
             "inLanguage": "pt-BR",
             "provider": { "@id": "https://descomplicanvbmapp.com.br/#org" },
-            "description": "Curso VB-MAPP online em videoaulas: o que é o protocolo, como funciona e como aplicar, com exemplos reais. Para psicólogos, fonoaudiólogos, terapeutas ocupacionais, fisioterapeutas e assistentes terapêuticos.",
+            "author": { "@id": "https://descomplicanvbmapp.com.br/#camila" },
+            "educationalCredentialAwarded": "Certificado de conclusão",
+            "description": "Curso VB-MAPP online com 24 videoaulas e certificado de conclusão: o que é o protocolo, como funciona e como aplicar, com exemplos reais. Para psicólogos, fonoaudiólogos, terapeutas ocupacionais, fisioterapeutas e assistentes terapêuticos.",
             "image": "https://descomplicanvbmapp.com.br/img/compartilhamento.jpg?v=2",
             "brand": { "@type": "Brand", "name": "Lapidar Educação" },
             "offers": {
@@ -138,14 +151,14 @@
     <meta property="og:site_name" content="Lapidar Educação" />
     <meta
       property="og:title"
-      content="Curso VB-MAPP online: aprenda a aplicar na prática"
+      content="Curso Descomplicando VB-MAPP: aprenda a aplicar na prática"
     />
     <meta
       property="og:description"
       content="Curso VB-MAPP online para profissionais que atendem crianças autistas: o que é o protocolo, como funciona e como aplicar, com exemplos reais."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Curso VB-MAPP Online na Prática" />
+    <meta name="twitter:title" content="Curso Descomplicando VB-MAPP" />
     <meta
       name="twitter:description"
       content="Curso VB-MAPP em videoaulas: o que é o protocolo, como funciona e como aplicar, com exemplos reais."
@@ -475,8 +488,26 @@
         line-height: 1.5;
         color: var(--texto-escuro);
       }
+      .hero-preco {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.1rem 0.6rem;
+        margin-top: 1.5rem;
+      }
+      .hero-preco-de {
+        font-size: 1rem;
+        color: var(--texto-escuro);
+      }
+      .hero-preco strong {
+        font-family: var(--f-titulo);
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--amarelo);
+      }
       .hero-cta {
-        margin-top: 1.75rem;
+        margin-top: 0.9rem;
       }
       .hero .btn {
         width: 100%;
@@ -1377,6 +1408,9 @@
       }
       @media (max-width: 22.4em) {
         /* celulares muito estreitos */
+        .hero h1 {
+          font-size: 2.2rem;
+        }
         .btn {
           padding-inline: 1rem;
           font-size: 1rem;
@@ -1477,14 +1511,19 @@
           <div>
             <p class="hero-selo">Lapidar Educação</p>
             <h1 id="titulo-hero">
-              Curso <span class="nq">VB-MAPP</span>: aprenda a aplicar na
-              prática
+              Curso Descomplicando <span class="nq">VB-MAPP</span>: aprenda a
+              aplicar na prática
             </h1>
             <p class="hero-sub">
-              Curso em videoaulas para psicólogos, fonoaudiólogos,
+              Curso com 24 videoaulas para psicólogos, fonoaudiólogos,
               fisioterapeutas, terapeutas ocupacionais e assistentes
               terapêuticos que atendem crianças autistas. Entenda o que é o
               protocolo, como ele funciona e como aplicar, com exemplos reais.
+            </p>
+            <!-- O preço daqui precisa ser igual ao da seção OFERTA -->
+            <p class="hero-preco">
+              <span class="hero-preco-de">De <s>R$&nbsp;190,90</s> por</span>
+              <strong>R$&nbsp;49,90</strong>
             </p>
             <p class="hero-cta" data-esconde-barra>
               <a
@@ -1496,6 +1535,7 @@
             </p>
             <ul class="fatos">
               <li>1 ano de acesso</li>
+              <li>Certificado</li>
               <li>Garantia de 7 dias</li>
             </ul>
           </div>
@@ -1532,7 +1572,10 @@
       <section class="secao" id="incluido" aria-labelledby="titulo-incluido">
         <div class="wrap">
           <h2 id="titulo-incluido">O que você vai aprender</h2>
-          <p class="intro">O curso vai do conceito à aplicação.</p>
+          <p class="intro">
+            São 24 videoaulas, do conceito à aplicação, com certificado de
+            conclusão.
+          </p>
 
           <ol class="etapas">
             <li class="etapa">
@@ -1746,7 +1789,7 @@
                 </svg>
               </span>
               <p class="trilha-passo">Passo 1</p>
-              <h3>Descomplicando a <span class="nq">ABA</span></h3>
+              <h3>Descomplicando <span class="nq">ABA</span></h3>
               <p class="trilha-texto">
                 Para entender como a criança aprende. ABA é a Análise do
                 Comportamento Aplicada, a base das intervenções no autismo.
@@ -1773,7 +1816,7 @@
                 </svg>
               </span>
               <p class="trilha-passo">Passo 2</p>
-              <h3>Descomplicando o <span class="nq">VB-MAPP</span></h3>
+              <h3>Descomplicando <span class="nq">VB-MAPP</span></h3>
               <p class="trilha-texto">
                 Para descobrir o que ela já sabe. O
                 <span class="nq">VB-MAPP</span> é uma avaliação de marcos de
@@ -1792,7 +1835,7 @@
                 </svg>
               </span>
               <p class="trilha-passo">Passo 3</p>
-              <h3>Descomplicando o <span class="nq">PEI</span></h3>
+              <h3>Descomplicando <span class="nq">PEI</span></h3>
               <p class="trilha-texto">
                 Para decidir o que ensinar, como ensinar e como medir. O PEI
                 junta tudo em um plano único para a equipe, a família e a
@@ -1847,11 +1890,12 @@
             <p class="autora-tag">Quem vai te ensinar</p>
             <h2 id="titulo-sobre">Camila Olegario</h2>
             <p class="intro">
-              Psicóloga especialista em ABA, com prática clínica diária no
-              atendimento de crianças autistas.
+              Psicóloga, neuropsicóloga e especialista em ABA, com prática
+              clínica diária no atendimento de crianças autistas.
             </p>
             <ul class="creds">
               <li>Psicóloga · CRP 09/19734</li>
+              <li>Neuropsicóloga</li>
               <li>Especialista em ABA</li>
               <li>Lapidar Clínica Multidisciplinar</li>
             </ul>
@@ -1900,19 +1944,21 @@
       >
         <div class="wrap">
           <h2 id="titulo-oferta">
-            Seu acesso ao curso <span class="nq">VB-MAPP</span> na prática
+            Seu acesso ao curso Descomplicando <span class="nq">VB-MAPP</span>
           </h2>
           <p class="intro">Assista quando quiser, pelo tempo de 1 ano.</p>
 
           <div class="oferta-cartao">
             <div>
-              <h3>Curso <span class="nq">VB-MAPP</span></h3>
+              <h3>Descomplicando <span class="nq">VB-MAPP</span></h3>
               <ul class="lista">
                 <li>
                   O que é o <span class="nq">VB-MAPP</span> e por que aplicar
                 </li>
                 <li>Como o protocolo funciona</li>
                 <li>Aplicação na prática, com exemplos reais</li>
+                <li>24 videoaulas</li>
+                <li>Certificado de conclusão</li>
                 <li>1 ano de acesso</li>
               </ul>
             </div>
@@ -1996,9 +2042,21 @@
                 <h3>Para quais profissionais o curso é indicado?</h3>
               </summary>
               <p>
-                Para psicólogos, fonoaudiólogos, fisioterapeutas e terapeutas
-                ocupacionais que atendem crianças autistas.
+                Para psicólogos, fonoaudiólogos, fisioterapeutas, terapeutas
+                ocupacionais e assistentes terapêuticos (ATs) que atendem
+                crianças autistas.
               </p>
+            </details>
+            <details>
+              <summary><h3>Quantas aulas tem o curso?</h3></summary>
+              <p>
+                São 24 videoaulas gravadas, que vão do conceito do protocolo à
+                aplicação na prática.
+              </p>
+            </details>
+            <details>
+              <summary><h3>O curso dá certificado?</h3></summary>
+              <p>Sim. Ao concluir o curso, você recebe o certificado.</p>
             </details>
             <details>
               <summary><h3>As aulas são ao vivo?</h3></summary>
@@ -2018,8 +2076,9 @@
             <details>
               <summary><h3>Quem dá as aulas?</h3></summary>
               <p>
-                Camila Olegario, psicóloga especialista em Análise
-                Comportamental Aplicada (ABA), com 5 anos de experiência.
+                Camila Olegario, psicóloga (CRP 09/19734), neuropsicóloga e
+                especialista em Análise do Comportamento Aplicada (ABA), com 5
+                anos de experiência.
               </p>
             </details>
             <details>
