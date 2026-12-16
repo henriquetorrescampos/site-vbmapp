@@ -1373,15 +1373,46 @@
     <!-- Sempre que alterar o script.js, aumente o número (?v=7, ?v=8...). -->
     <script src="script.js?v=8" defer></script>
 
-    <!-- ====================== META PIXEL E COOKIES ======================
-  O Meta Pixel fica no consentimento.js e só carrega depois que a pessoa aceita
-  os cookies. Não cole códigos de rastreamento direto aqui: eles rodariam sem
-  consentimento. Ao alterar o arquivo, aumente o número (?v=2, ?v=3...).
-======================================================================= -->
-    <script src="consentimento.js?v=1" defer></script>
+    <!-- Meta Pixel -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "2093923117932965");
+      fbq("track", "PageView");
+    </script>
+    <!-- Fim do Meta Pixel -->
   </head>
 
   <body>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://www.facebook.com/tr?id=2093923117932965&ev=PageView&noscript=1"
+    /></noscript>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topo">
@@ -1896,7 +1927,6 @@
           </p>
           <p class="rodape-links">
             <a href="politica-de-privacidade.html">Política de Privacidade</a>
-            <button type="button" data-cookies>Preferências de cookies</button>
           </p>
         </div>
       </div>
