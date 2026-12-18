@@ -75,13 +75,12 @@
             "@type": "Person",
             "@id": "https://descomplicanvbmapp.com.br/#camila",
             "name": "Camila Olegario",
-            "jobTitle": "Psicóloga e neuropsicóloga",
-            "description": "Psicóloga (CRP 09/19734), neuropsicóloga e especialista em ABA. Professora do curso Descomplicando VB-MAPP.",
+            "jobTitle": "Psicóloga",
+            "description": "Psicóloga (CRP 09/19734) e especialista em ABA. Professora do curso Descomplicando VB-MAPP.",
             "image": "https://descomplicanvbmapp.com.br/img/camila-olegario.webp",
             "knowsAbout": [
               "VB-MAPP",
               "Análise do Comportamento Aplicada (ABA)",
-              "Neuropsicologia",
               "Autismo",
               "Psicologia"
             ],
@@ -802,6 +801,7 @@
       .autora {
         display: grid;
         gap: 2.25rem;
+        margin-top: 2rem;
         align-items: center;
       }
       .autora-fotos {
@@ -830,19 +830,9 @@
         border-radius: 18px;
         box-shadow: 0 10px 30px -12px rgba(14, 42, 68, 0.18);
       }
-      .autora-tag {
-        display: inline-block;
-        margin-bottom: 1rem;
-        padding: 0.35rem 0.8rem;
-        background: var(--branco);
-        border: 1px solid var(--linha);
-        border-radius: 99px;
-        font-family: var(--f-titulo);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--azul-texto);
+      .autora-nome {
+        font-size: clamp(1.6rem, 5vw, 2.1rem);
+        color: var(--marinho);
       }
       .autora .intro {
         font-size: clamp(1.08rem, 3.6vw, 1.22rem);
@@ -1705,7 +1695,9 @@
         id="sobre"
         aria-labelledby="titulo-sobre"
       >
-        <div class="wrap autora">
+        <div class="wrap">
+          <h2 id="titulo-sobre">Quem vai te ensinar</h2>
+          <div class="autora">
           <div class="autora-fotos">
             <img
               class="f1"
@@ -1737,15 +1729,13 @@
             />
           </div>
           <div>
-            <p class="autora-tag">Quem vai te ensinar</p>
-            <h2 id="titulo-sobre">Camila Olegario</h2>
+            <h3 class="autora-nome">Camila Olegario</h3>
             <p class="intro">
-              Psicóloga, neuropsicóloga e especialista em ABA, com prática
-              clínica diária no atendimento de crianças.
+              Psicóloga especialista em ABA, com prática clínica diária no
+              atendimento de crianças.
             </p>
             <ul class="creds">
               <li>Psicóloga · CRP 09/19734</li>
-              <li>Neuropsicóloga</li>
               <li>Especialista em ABA</li>
               <li>Lapidar Clínica Multidisciplinar</li>
             </ul>
@@ -1782,6 +1772,7 @@
               >
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -1924,8 +1915,7 @@
             <details>
               <summary><h3>Quem dá as aulas?</h3></summary>
               <p>
-                Camila Olegario, psicóloga (CRP 09/19734), neuropsicóloga e
-                especialista em Análise do Comportamento Aplicada (ABA), com 5
+                Camila Olegario, psicóloga (CRP 09/19734) e especialista em Análise do Comportamento Aplicada (ABA), com 5
                 anos de experiência.
               </p>
             </details>
